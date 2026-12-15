@@ -26,6 +26,17 @@ services:
     volumes:
       - pg-slave-data:/var/lib/postgresql/data
 
+  haproxy:
+    image: haproxy:3.0
+    depends_on:
+      - pg-master
+      - pg-slave
+    ports:
+      - "127.0.0.1:5435:5432"
+      - "127.0.0.1:7000:7000"
+    volumes:
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+
 volumes:
   pg-master-data:
   pg-slave-data:
